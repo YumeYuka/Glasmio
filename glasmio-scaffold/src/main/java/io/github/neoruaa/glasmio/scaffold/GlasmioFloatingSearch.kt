@@ -475,21 +475,30 @@ fun <T> GlasmioNavigationBarWithTrailingItem(
                         itemContentDescription = trailingItem.contentDescription,
                         onBoundsChanged = { bounds -> onItemBoundsChanged?.invoke(trailingItem.key, bounds) },
                     ) {
-                        SfIcon(
-                            trailingItem.symbol,
+                        val iconModifier = Modifier.graphicsLayer {
+                            if (!detachTrailingItem) {
+                                translationY = ((sourceIconCenter.value?.y ?: size.height / 2f) -
+                                    surfaceHeight.toPx() / 2f) *
+                                    (1f - compactProgress.value)
+                            }
+                        }
+                        val iconTint = LocalGlassColors.current.let {
+                            if (trailingItem.key == selectedKey) it.accent else it.content
+                        }
+                        trailingItem.iconContent?.invoke(
+                            iconModifier,
+                            style.iconSize,
+                            iconTint,
+                        ) ?: SfIcon(
+                            requireNotNull(trailingItem.symbol),
                             contentDescription = trailingItem.contentDescription,
-                            tint = LocalGlassColors.current.let { if (trailingItem.key == selectedKey) it.accent else it.content },
+                            tint = iconTint,
                             size = style.iconSize,
                             fontSize = if (isHorizontal) TextUnit.Unspecified else 16.sp,
                             weight = if (isHorizontal) null else FontWeight.Medium,
                             fontFeatureSettings = "'ss16' 1",
                             fitGlyphToBounds = isHorizontal,
-                            modifier = Modifier.graphicsLayer {
-                                if (!detachTrailingItem) {
-                                    translationY = ((sourceIconCenter.value?.y ?: size.height / 2f) -
-                                        surfaceHeight.toPx() / 2f) * (1f - compactProgress.value)
-                                }
-                            },
+                            modifier = iconModifier,
                         )
                     }
                 }

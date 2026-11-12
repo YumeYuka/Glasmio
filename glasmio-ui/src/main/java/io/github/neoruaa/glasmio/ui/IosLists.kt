@@ -90,7 +90,7 @@ fun GlasmioOptionRow(
     trailing: @Composable RowScope.() -> Unit,
 ) {
     Row(
-        modifier.padding(horizontal = 20.dp),
+        modifier.padding(horizontal = GlasmioListRowDefaults.horizontalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) {
@@ -103,7 +103,7 @@ fun GlasmioOptionRow(
                     .width(OptionRowIconSize),
                 contentAlignment = Alignment.Center,
             ) { icon() }
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(GlasmioListRowDefaults.horizontalPadding))
         }
         Row(
             Modifier.weight(1f)
@@ -315,6 +315,12 @@ fun GlasmioListRowText(
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
+}
+
+/** 列表行的图标两侧使用相同间距，面板内沿用 20dp 内容缩进。 */
+object GlasmioListRowDefaults {
+    val horizontalPadding: Dp
+        @Composable get() = if (LocalIosSheetMaterialContext.current != null) 20.dp else 16.dp
 }
 
 /** A 52dp regular row or a 68dp minimum subtitle row that grows with its description. */
