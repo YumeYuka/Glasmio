@@ -15,7 +15,8 @@ dependencies {
 }
 
 android {
-    ndkVersion = "27.1.12297006"
+    // YumeBox ships one NDK (kernel.properties); CI installs only that one.
+    ndkVersion = "30.0.16248370"
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
     defaultConfig { consumerProguardFiles("consumer-rules.pro") }
 }
