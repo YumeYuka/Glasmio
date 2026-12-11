@@ -5,8 +5,9 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.plugins.signing.SigningExtension
 
 plugins {
-    id("com.android.library") version "9.4.1" apply false
-    id("com.android.application") version "9.4.1" apply false
+    // Kept in step with YumeBox: the composite build fails its AGP attribute check across minor versions.
+    id("com.android.library") version "9.6.0-alpha09" apply false
+    id("com.android.application") version "9.6.0-alpha09" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
 }
 abstract class PrepareLegalResources : DefaultTask() {
