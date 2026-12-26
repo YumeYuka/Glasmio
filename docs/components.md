@@ -78,8 +78,9 @@ with `python3 scripts/generate_sf_symbol_catalog.py` and check it with `--check-
 Source builds run the catalog packager with Python 3. Maven consumers receive the assets in the AAR.
 For a source dependency, set `glasmio.sfcompose.sourceRoots=app/src/main` in the
 host's `gradle.properties` to package the names in the library and selected host
-Kotlin, Java, and XML sources. Separate multiple roots with the platform path
-separator. Add names constructed at runtime to `glasmio.sfcompose.keep` as a
+Kotlin, Java, and XML sources. Use semicolons between roots for a cross-platform
+configuration (e.g. `app/src;ui/src`). The native path separator also works.
+Add names constructed at runtime to `glasmio.sfcompose.keep` as a
 comma-separated list, or omit source selection to include the entire public catalog.
 The Demo builds a selection from the component and sample sources.
 

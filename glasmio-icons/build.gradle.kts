@@ -60,7 +60,7 @@ abstract class PackageSfComposeAssets @Inject constructor(
 
 val hostBuild = gradle.parent?.rootProject ?: rootProject
 val hostSources = hostBuild.providers.gradleProperty("glasmio.sfcompose.sourceRoots").orNull
-    ?.split(File.pathSeparator)?.filter(String::isNotBlank).orEmpty().map(hostBuild::file)
+    ?.split(';', File.pathSeparatorChar)?.filter(String::isNotBlank).orEmpty().map(hostBuild::file)
 val retainedSymbols = hostBuild.providers.gradleProperty("glasmio.sfcompose.keep").orNull
     ?.split(',')?.map(String::trim)?.filter(String::isNotEmpty).orEmpty()
 val componentSources = rootProject.subprojects.filter { it.name.startsWith("glasmio-") }
